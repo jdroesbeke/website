@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>ACSI Services – Website in aanbouw</title>
+  <meta name="description" content="De website van ACSI Services wordt momenteel vernieuwd. / The ACSI Services website is currently under construction." />
+  <link rel="icon" type="image/png" href="/styles/favicon.png" />
+  <link rel="apple-touch-icon" href="/styles/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #CF7C11;
+      --accent-dark: #a86208;
+      --dark: #14110f;
+      --dark-2: #1e1a16;
+      --white: #ffffff;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: var(--white);
+      background: radial-gradient(ellipse at top, var(--dark-2), var(--dark) 70%);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    a { color: inherit; }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+    }
+    .logo { height: 44px; width: auto; border-radius: 6px; }
+
+    .lang-switch { display: flex; gap: 0.4rem; }
+    .lang-switch button {
+      font: 600 0.8rem/1 'DM Sans', sans-serif;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.65);
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 100px;
+      padding: 0.5rem 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-switch button:hover { color: var(--white); border-color: rgba(255,255,255,0.5); }
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+    .card { max-width: 620px; }
+
+    .label {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: rgba(207,124,17,0.15);
+      padding: 0.3rem 0.85rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.25rem;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    p.lead { color: rgba(255,255,255,0.7); font-size: 1.1rem; margin-bottom: 2.25rem; }
+
+    .bar {
+      height: 4px;
+      width: 220px;
+      margin: 0 auto 2.25rem;
+      background: rgba(255,255,255,0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 40%;
+      background: var(--accent);
+      border-radius: 4px;
+      animation: slide 1.8s ease-in-out infinite;
+    }
+    @keyframes slide {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(250%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bar::after { animation: none; width: 60%; }
+    }
+
+    .contact { color: rgba(255,255,255,0.55); font-size: 0.95rem; }
+    .contact a {
+      color: var(--white);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+    }
+    .contact a:hover { color: var(--accent); }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    [data-lang] { display: none; }
+    html[lang="nl"] [data-lang="nl"],
+    html[lang="en"] [data-lang="en"] { display: revert; }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <img src="/styles/logo.jpg" alt="ACSI Services" class="logo" />
+    <div class="lang-switch" role="group" aria-label="Taal / Language">
+      <button type="button" data-set-lang="nl" aria-pressed="true">NL</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <!-- Nederlands -->
+      <div data-lang="nl">
+        <span class="label">Binnenkort beschikbaar</span>
+        <h1>We bouwen aan een <em>nieuwe website</em></h1>
+        <p class="lead">De website van ACSI Services wordt momenteel vernieuwd. Binnenkort vindt u hier al onze diensten. Bedankt voor uw geduld.</p>
+      </div>
+      <!-- English -->
+      <div data-lang="en">
+        <span class="label">Coming soon</span>
+        <h1>We're building a <em>new website</em></h1>
+        <p class="lead">The ACSI Services website is currently under construction. All of our services will be available here soon. Thank you for your patience.</p>
+      </div>
+
+      <div class="bar" aria-hidden="true"></div>
+
+      <p class="contact" data-lang="nl">Vragen? Mail ons via <a href="mailto:ops@acsi-services.com">ops@acsi-services.com</a></p>
+      <p class="contact" data-lang="en">Questions? Email us at <a href="mailto:ops@acsi-services.com">ops@acsi-services.com</a></p>
+    </div>
+  </main>
+
+  <footer>&copy; <span id="year">2026</span> ACSI Services</footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var titles = {
+        nl: 'ACSI Services – Website in aanbouw',
+        en: 'ACSI Services – Website under construction'
+      };
+      function setLang(lang) {
+        root.lang = lang;
+        document.title = titles[lang];
+        document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.dataset.setLang === lang ? 'true' : 'false');
+        });
+        try { localStorage.setItem('acsi-lang', lang); } catch (e) {}
+      }
+      var saved = null;
+      try { saved = localStorage.getItem('acsi-lang'); } catch (e) {}
+      var browser = (navigator.language || 'nl').toLowerCase().indexOf('nl') === 0 ? 'nl' : 'en';
+      setLang(saved || browser);
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+        b.addEventListener('click', function () { setLang(b.dataset.setLang); });
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
